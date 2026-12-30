@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Júlia Coelho de Brito | Formatura Odontologia UNINASSAU</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond, Pinyon Script & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: {
+                            DEFAULT: '#111111',
+                            soft: '#2A2A2A',
+                            muted: '#63615E',
+                            tint: '#F2F0EC'
+                        },
+                        ivory: {
+                            DEFAULT: '#F6F4EF',
+                            light: '#FAF9F6',
+                            paper: '#EFECE6'
+                        },
+                        silver: {
+                            DEFAULT: '#B8B4AC',
+                            light: '#E3DFD7',
+                            dark: '#7A766E'
+                        },
+                        gold: {
+                            DEFAULT: '#C8A45D',
+                            light: '#EAD49B',
+                            dark: '#8C6B2D'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        script: ['"Pinyon Script"', 'cursive'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'editorial': '0 22px 55px -15px rgba(17, 17, 17, 0.14)',
+                        'card': '0 10px 30px -10px rgba(17, 17, 17, 0.07)',
+                        'bow': '0 14px 28px -8px rgba(17, 17, 17, 0.35)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fundo com a sua textura floral em relevo */
+        body {
+            background-color: #F6F4EF;
+            color: #111111;
+            overflow-x: hidden;
+        }
+
+        .bg-embossed-floral {
+            background-color: #F6F4EF;
+            background-image:
+                linear-gradient(rgba(246, 244, 239, 0.18), rgba(246, 244, 239, 0.18)),
+                url('textura-floral.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        .arch-frame {
+            border-radius: 9999px 9999px 28px 28px;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle Shimmer Effect for Primary Action */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.25) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-25deg);
+            animation: shimmer 4.2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            40%, 100% { left: 200%; }
+        }
+
+        /* ================= CAPA ENVELOPE CLÁSSICO COM TEXTURA FLORAL ================= */
+        #envelope-overlay {
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+            background-color: #EFECE6;
+        }
+
+        #envelope-overlay.is-open {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Abas triangulares fechadas no centro com a textura floral */
+        .env-bg {
+            position: absolute;
+            inset: 0;
+            background-color: #F6F4EF;
+            background-image: url('textura-floral.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .env-flap-left {
+            position: absolute;
+            inset: 0;
+            background-color: #F2EFE9;
+            background-image:
+                linear-gradient(120deg, rgba(255,255,255,0.22), rgba(0,0,0,0.06)),
+                url('textura-floral.jpg');
+            background-size: cover;
+            background-position: center;
+            clip-path: polygon(0 0, 50% 50%, 0 100%);
+            transition: transform 0.95s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .env-flap-right {
+            position: absolute;
+            inset: 0;
+            background-color: #F2EFE9;
+            background-image:
+                linear-gradient(-120deg, rgba(255,255,255,0.22), rgba(0,0,0,0.06)),
+                url('textura-floral.jpg');
+            background-size: cover;
+            background-position: center;
+            clip-path: polygon(100% 0, 50% 50%, 100% 100%);
+            transition: transform 0.95s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .env-flap-bottom {
+            position: absolute;
+            inset: 0;
+            background-color: #F5F2EC;
+            background-image:
+                linear-gradient(0deg, rgba(0,0,0,0.04), rgba(255,255,255,0.25)),
+                url('textura-floral.jpg');
+            background-size: cover;
+            background-position: center;
+            clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+            filter: drop-shadow(0 -6px 14px rgba(0,0,0,0.09));
+            transition: transform 0.95s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .env-flap-top {
+            position: absolute;
+            inset: 0;
+            background-color: #F8F6F1;
+            background-image:
+                linear-gradient(180deg, rgba(255,255,255,0.30), rgba(0,0,0,0.05)),
+                url('textura-floral.jpg');
+            background-size: cover;
+            background-position: center;
+            clip-path: polygon(0 0, 100% 0, 50% 53%);
+            filter: drop-shadow(0 10px 18px rgba(0,0,0,0.14));
+            transform-origin: top center;
+            transition: transform 0.95s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #envelope-overlay.is-open .env-flap-top {
+            transform: rotateX(180deg) translateY(-100%);
+        }
+
+        #envelope-overlay.is-open .env-flap-bottom {
+            transform: translateY(100%);
+        }
+
+        #envelope-overlay.is-open .env-flap-left {
+            transform: translateX(-100%);
+        }
+
+        #envelope-overlay.is-open .env-flap-right {
+            transform: translateX(100%);
+        }
+
+        #envelope-overlay.is-open .seal-container {
+            transform: scale(0.85);
+            opacity: 0;
+        }
+
+        .seal-container {
+            transition: transform 0.55s ease, opacity 0.45s ease;
+        }
+
+        /* Selo de cera dourado */
+        .gold-wax-seal {
+            width: 112px;
+            height: 112px;
+            border-radius: 52% 48% 51% 49% / 49% 53% 47% 51%;
+            background:
+                radial-gradient(circle at 30% 26%, #FAF0CE 0%, #DFC178 32%, #BA9243 68%, #886522 100%);
+            box-shadow:
+                0 14px 30px rgba(0, 0, 0, 0.28),
+                inset 0 2px 7px rgba(255, 248, 222, 0.8),
+                inset 0 -5px 12px rgba(90, 62, 12, 0.58);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: sealBreath 3.2s infinite ease-in-out;
+        }
+
+        .gold-wax-seal::before {
+            content: '';
+            position: absolute;
+            inset: 9px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(110, 78, 20, 0.48);
+            box-shadow: inset 0 1px 4px rgba(255, 244, 208, 0.55);
+        }
+
+        .seal-monogram-img {
+            width: 66px;
+            height: 66px;
+            object-fit: contain;
+            filter: brightness(0.45) sepia(1) hue-rotate(8deg) saturate(1.8) contrast(1.2) drop-shadow(0 1px 0 rgba(255,244,205,0.65));
+            mix-blend-mode: multiply;
+        }
+
+        @keyframes sealBreath {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.035); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-ink selection:text-white bg-embossed-floral overflow-hidden">
+
+    <!-- Reusable SVG Definitions: Coquette Flowing Black Satin Bow & Hand-drawn Sparkles -->
+    <svg class="hidden" aria-hidden="true">
+        <defs>
+            <g id="coquette-satin-bow">
+                <defs>
+                    <linearGradient id="sheerMainInv" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#3E3E3E" stop-opacity="0.92"/>
+                        <stop offset="35%" stop-color="#121212" stop-opacity="0.96"/>
+                        <stop offset="70%" stop-color="#292929" stop-opacity="0.88"/>
+                        <stop offset="100%" stop-color="#0D0D0D" stop-opacity="0.95"/>
+                    </linearGradient>
+                    <linearGradient id="sheerTailInv" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#0D0D0D" stop-opacity="0.97"/>
+                        <stop offset="45%" stop-color="#1C1C1C" stop-opacity="0.90"/>
+                        <stop offset="80%" stop-color="#333333" stop-opacity="0.72"/>
+                        <stop offset="100%" stop-color="#4A4A4A" stop-opacity="0.58"/>
+                    </linearGradient>
+                    <linearGradient id="sheerHighlightInv" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#6A6A6A" stop-opacity="0.45"/>
+                        <stop offset="50%" stop-color="#1E1E1E" stop-opacity="0.15"/>
+                        <stop offset="100%" stop-color="#707070" stop-opacity="0.40"/>
+                    </linearGradient>
+                </defs>
+                <path d="M 94 50 C 78 92, 54 146, 38 205 C 48 214, 58 216, 65 212 C 58 228, 72 246, 88 262 C 82 214, 86 154, 99 54 Z" fill="url(#sheerTailInv)"/>
+                <path d="M 93 54 C 76 105, 62 156, 52 210 C 64 196, 76 196, 84 214 C 81 162, 87 108, 97 56 Z" fill="#0B0B0B" opacity="0.65"/>
+                <path d="M 88 62 C 74 110, 62 158, 55 204" stroke="#7A7A7A" stroke-width="1" fill="none" opacity="0.45"/>
+                <path d="M 106 50 C 132 88, 166 142, 184 192 C 166 214, 138 238, 110 262 C 110 212, 110 154, 101 54 Z" fill="url(#sheerTailInv)"/>
+                <path d="M 105 54 C 122 102, 146 148, 168 188 C 148 168, 128 148, 112 128 C 112 100, 108 76, 102 55 Z" fill="#101010" opacity="0.72"/>
+                <path d="M 109 62 C 134 106, 158 148, 174 186" stroke="#7A7A7A" stroke-width="1" fill="none" opacity="0.4"/>
+                <path d="M 95 44 C 76 12, 46 6, 20 18 C 14 24, 18 38, 34 46 C 54 54, 78 50, 95 46 Z" fill="url(#sheerMainInv)"/>
+                <path d="M 84 42 C 68 25, 48 22, 34 27 C 38 37, 58 43, 84 43 Z" fill="#FAF9F6" opacity="0.82"/>
+                <path d="M 86 43 C 68 23, 46 20, 31 26" stroke="#5E5E5E" stroke-width="1.2" fill="none" opacity="0.6"/>
+                <path d="M 105 44 C 124 12, 154 6, 180 18 C 186 24, 182 38, 166 46 C 146 54, 122 50, 105 46 Z" fill="url(#sheerMainInv)"/>
+                <path d="M 116 42 C 132 25, 152 22, 166 27 C 162 37, 142 43, 116 43 Z" fill="#FAF9F6" opacity="0.82"/>
+                <path d="M 114 43 C 132 23, 154 20, 169 26" stroke="#5E5E5E" stroke-width="1.2" fill="none" opacity="0.6"/>
+                <path d="M 95 47 C 64 42, 24 44, 6 58 C 4 68, 18 88, 28 96 C 46 92, 74 72, 96 52 Z" fill="url(#sheerMainInv)"/>
+                <path d="M 92 49 C 66 48, 38 54, 22 68 C 36 74, 64 66, 92 51 Z" fill="url(#sheerHighlightInv)"/>
+                <path d="M 94 47 L 64 49 M 94 49 L 62 56 M 95 51 L 68 63" stroke="#080808" stroke-width="1.1" opacity="0.8"/>
+                <path d="M 105 47 C 136 42, 176 44, 194 58 C 196 68, 182 88, 172 96 C 154 92, 126 72, 104 52 Z" fill="url(#sheerMainInv)"/>
+                <path d="M 108 49 C 134 48, 162 54, 178 68 C 164 74, 136 66, 108 51 Z" fill="url(#sheerHighlightInv)"/>
+                <path d="M 106 47 L 136 49 M 106 49 L 138 56 M 105 51 L 132 63" stroke="#080808" stroke-width="1.1" opacity="0.8"/>
+                <path d="M 94 41 C 98 39, 102 39, 106 41 C 108 46, 108 52, 106 56 C 102 58, 98 58, 94 56 C 92 52, 92 46, 94 41 Z" fill="#121212"/>
+                <path d="M 97 41 C 98 46, 98 51, 97 56" stroke="#787878" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+                <path d="M 103 41 C 102 46, 102 51, 103 56" stroke="#000000" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+
+            <g id="coquette-sparkle">
+                <path d="M 12 1 L 14.5 9.5 L 23 12 L 14.5 14.5 L 12 23 L 9.5 14.5 L 1 12 L 9.5 9.5 Z" fill="none" stroke="#111111" stroke-width="1.2" stroke-linejoin="round"/>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- 0. CAPA ENVELOPE CLÁSSICO COM TEXTURA FLORAL E SELO DOURADO -->
+    <div 
+        id="envelope-overlay" 
+        onclick="openEnvelope()"
+        role="button"
+        tabindex="0"
+        aria-label="Toque no lacre para abrir o convite de formatura de Júlia Coelho"
+        onkeydown="if(event.key==='Enter'||event.key===' ') openEnvelope()"
+        class="fixed inset-0 z-50 flex flex-col items-center justify-center cursor-pointer select-none overflow-hidden"
+    >
+        <div class="env-bg"></div>
+        <div class="env-flap-left"></div>
+        <div class="env-flap-right"></div>
+        <div class="env-flap-bottom"></div>
+        <div class="env-flap-top"></div>
+
+        <!-- Selo dourado com o monograma JC centralizado no fechamento -->
+        <div class="seal-container relative z-10 flex flex-col items-center justify-center">
+            <div class="gold-wax-seal">
+                <img 
+                    src="monograma-jc.png" 
+                    alt="Monograma JC" 
+                    class="seal-monogram-img"
+                    onerror="this.style.display='none'; document.getElementById('seal-fallback').style.display='block';"
+                />
+                <span 
+                    id="seal-fallback" 
+                    class="font-script text-5xl text-[#4E360B] leading-none" 
+                    style="display:none; text-shadow: 0 1px 1px rgba(255,244,205,0.75);"
+                >
+                    JC
+                </span>
+            </div>
+
+            <p class="mt-7 font-serif italic text-base sm:text-lg text-ink/80 tracking-wide bg-white/55 px-4 py-1 rounded-full backdrop-blur-xs">
+                Toque no lacre para abrir
+            </p>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="bg-ink text-white px-5 py-3 rounded-full shadow-2xl border border-white/20 flex items-center gap-2.5 text-sm font-medium">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-white"></i>
+            <span id="toast-message">Mensagem copiada!</span>
+        </div>
+    </div>
+
+    <!-- Top Decorative Ribbon -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-ink via-ink-muted to-ink"></div>
+
+    <!-- Subtle Top Bar to Replay / Close Envelope -->
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 pt-4 flex justify-end">
+        <button 
+            type="button" 
+            onclick="closeEnvelope()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white text-ink border border-ink/20 text-xs font-medium shadow-sm transition-all cursor-pointer"
+            title="Fechar capa do convite"
+        >
+            <i data-lucide="mail" class="w-3.5 h-3.5 text-ink"></i>
+            <span>Ver capa</span>
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto px-4 sm:px-6 pt-4 pb-16 sm:pt-6 sm:pb-24">
+
+        <!-- 1. HERO SECTION -->
+        <header class="text-center reveal active">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-ink/20 shadow-sm mb-8">
+                <span class="w-2 h-2 rounded-full bg-ink animate-pulse"></span>
+                <span class="text-xs sm:text-sm font-semibold tracking-[0.22em] text-ink uppercase">
+                    Odontologia &bull; UNINASSAU
+                </span>
+            </div>
+
+            <div class="relative mx-auto mb-11 group" style="width: 260px; height: 347px;">
+                <div class="absolute -top-9 left-1/2 -translate-x-1/2 z-20 w-28 pointer-events-none drop-shadow-md transition-transform duration-500 group-hover:scale-105">
+                    <svg viewBox="0 0 200 265" class="w-full h-auto overflow-visible">
+                        <use href="#coquette-satin-bow"/>
+                    </svg>
+                </div>
+
+                <div class="absolute -inset-2.5 arch-frame border border-ink/35 pointer-events-none transition-transform duration-500 group-hover:scale-[1.02]"></div>
+                
+                <div class="relative w-full h-full arch-frame p-1.5 bg-ink shadow-editorial overflow-hidden">
+                    <div class="w-full h-full arch-frame overflow-hidden bg-ivory relative">
+                        <img 
+                            src="foto.jpg" 
+                            alt="Júlia Coelho de Brito"
+                            style="width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;"
+                            class="transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink/40 to-transparent pointer-events-none"></div>
+                    </div>
+                </div>
+
+                <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-white px-4 py-2 rounded-full shadow-lg border border-ink/25 flex items-center gap-2 whitespace-nowrap z-20">
+                    <svg viewBox="0 0 24 24" class="w-3.5 h-3.5">
+                        <use href="#coquette-sparkle"/>
+                    </svg>
+                    <span class="text-xs font-semibold tracking-widest uppercase text-ink">Turma 2026.2</span>
+                    <i data-lucide="graduation-cap" class="w-4 h-4 text-ink"></i>
+                </div>
+            </div>
+
+            <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-ink-muted font-semibold mt-4 mb-1">
+                Convite de Formatura
+            </p>
+            <h1 class="font-script text-5xl sm:text-7xl text-ink leading-tight py-1">
+                Júlia Coelho de Brito
+            </h1>
+            
+            <div class="flex items-center justify-center gap-3 my-4">
+                <span class="h-px w-14 sm:w-24 bg-gradient-to-r from-transparent to-ink/50"></span>
+                <svg viewBox="0 0 24 24" class="w-4 h-4">
+                    <use href="#coquette-sparkle"/>
+                </svg>
+                <span class="h-px w-14 sm:w-24 bg-gradient-to-l from-transparent to-ink/50"></span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mt-4 mb-10">
+                <a href="#eventos" class="px-4 py-2.5 rounded-full bg-white hover:bg-ink-tint text-ink border border-ink/25 text-xs sm:text-sm font-semibold transition-all shadow-sm flex items-center gap-1.5">
+                    <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+                    Programação
+                </a>
+                <a href="#confirmar" class="px-5 py-2.5 rounded-full bg-ink hover:bg-ink-soft text-white text-xs sm:text-sm font-semibold transition-all shadow-md flex items-center gap-1.5">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-white"></i>
+                    Confirmar Presença
+                </a>
+            </div>
+
+            <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-5 sm:p-7 shadow-card border border-ink/15 relative overflow-hidden">
+                <div class="absolute top-0 inset-x-0 h-1 bg-ink"></div>
+                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-ink-muted mb-4">
+                    Contagem Regressiva para o Grande Dia
+                </p>
+                
+                <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
+                    <div class="bg-ivory-light rounded-2xl p-3 border border-ink/15">
+                        <span id="cd-days" class="block font-serif text-2xl sm:text-4xl font-bold text-ink">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-wider text-ink-muted font-medium">Dias</span>
+                    </div>
+                    <div class="bg-ivory-light rounded-2xl p-3 border border-ink/15">
+                        <span id="cd-hours" class="block font-serif text-2xl sm:text-4xl font-bold text-ink">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-wider text-ink-muted font-medium">Horas</span>
+                    </div>
+                    <div class="bg-ivory-light rounded-2xl p-3 border border-ink/15">
+                        <span id="cd-minutes" class="block font-serif text-2xl sm:text-4xl font-bold text-ink">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-wider text-ink-muted font-medium">Min</span>
+                    </div>
+                    <div class="bg-ivory-light rounded-2xl p-3 border border-ink/15">
+                        <span id="cd-seconds" class="block font-serif text-2xl sm:text-4xl font-bold text-ink">00</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-wider text-ink-muted font-medium">Seg</span>
+                    </div>
+                </div>
+                <p id="countdown-status" class="text-xs text-ink-muted font-medium mt-3">
+                    28 de Janeiro de 2027 &bull; Petrolina &amp; Juazeiro
+                </p>
+            </div>
+        </header>
+
+        <!-- 2. THANK YOU MESSAGE SECTION -->
+        <section id="agradecimento" class="mt-14 sm:mt-18 reveal">
+            <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-7 sm:p-10 shadow-editorial border border-ink/20 relative">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 absolute top-5 left-5 opacity-55">
+                    <use href="#coquette-sparkle"/>
+                </svg>
+                <svg viewBox="0 0 24 24" class="w-4 h-4 absolute top-5 right-5 opacity-55">
+                    <use href="#coquette-sparkle"/>
+                </svg>
+
+                <div class="w-16 mx-auto -mt-12 mb-3 drop-shadow-sm">
+                    <svg viewBox="0 0 200 265" class="w-full h-auto overflow-visible">
+                        <use href="#coquette-satin-bow"/>
+                    </svg>
+                </div>
+
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-center text-ink mb-6">
+                    Mensagem de Agradecimento
+                </h2>
+
+                <div class="space-y-4 text-ink-soft text-sm sm:text-base leading-relaxed font-normal text-center sm:text-justify">
+                    <p>
+                        A Deus, por sempre guiar meus passos, me sustentar nos momentos difíceis e me permitir chegar até aqui com fé e esperança no coração.
+                    </p>
+                    <p>
+                        À minha família, que é minha base e meu maior alicerce, por todo amor, apoio, incentivo e por nunca medirem esforços para que esse sonho se tornasse realidade.
+                    </p>
+                    <p>
+                        A todos que fizeram parte da minha trajetória, direta ou indiretamente, meu sincero agradecimento.
+                    </p>
+                    <p class="font-medium text-ink pt-1">
+                        Hoje, encerro este ciclo com o coração cheio de gratidão, orgulho e a certeza de que tudo valeu a pena. Que este seja apenas o começo de uma nova etapa repleta de realizações.
+                    </p>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-ink/15 text-center">
+                    <p class="font-script text-3xl sm:text-4xl text-ink">
+                        Com carinho, Dra. Júlia Coelho
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. EVENTS SCHEDULE SECTION -->
+        <section id="eventos" class="mt-14 sm:mt-18 reveal">
+            <div class="text-center mb-8">
+                <span class="text-xs font-semibold uppercase tracking-[0.22em] text-ink-muted">
+                    Salve estas datas
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1">
+                    Programação da Formatura
+                </h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- EVENTO 1: MISSA DE FORMATURA -->
+                <article class="bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-card border border-ink/15 hover:border-ink/40 transition-all duration-300 relative overflow-hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-ivory-paper">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-ink text-white flex items-center justify-center shrink-0 shadow-sm">
+                                <i data-lucide="church" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-ink-muted">1º Momento</span>
+                                <h3 class="font-serif text-2xl font-bold text-ink leading-none mt-0.5">
+                                    Missa de Formatura
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="inline-flex items-center gap-2 bg-ink-tint text-ink border border-ink/15 px-3.5 py-1.5 rounded-full text-xs font-bold self-start sm:self-center">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                            28/01/2027 &bull; 19:00h
+                        </div>
+                    </div>
+
+                    <div class="mt-5 space-y-2.5 text-sm text-ink-soft">
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-ink shrink-0 mt-1"></i>
+                            <div>
+                                <p class="font-bold text-ink">Catedral Sagrado Coração de Jesus Cristo Rei</p>
+                                <p class="text-ink-muted">Praça Dom Malan, Centro, Petrolina - PE</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="clock" class="w-4 h-4 text-ink shrink-0"></i>
+                            <span>Quinta-feira, às <strong class="text-ink">19:00 horas</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-ivory-paper flex flex-wrap gap-3">
+                        <a 
+                            href="https://www.google.com/maps/search/?api=1&query=Catedral+Sagrado+Cora%C3%A7%C3%A3o+de+Jesus+Cristo+Rei,+Pra%C3%A7a+Dom+Malan,+Petrolina+-+PE" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="flex-1 min-w-[150px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-ink hover:bg-ink-soft text-white text-xs sm:text-sm font-semibold transition-all shadow-sm"
+                        >
+                            <i data-lucide="navigation" class="w-4 h-4 text-white"></i>
+                            Ver no Mapa
+                        </a>
+                        <button 
+                            type="button"
+                            onclick="downloadICS('Missa de Formatura - Júlia Coelho (Odontologia)', 'Catedral Sagrado Coração de Jesus Cristo Rei - Praça Dom Malan, Centro, Petrolina - PE', '20270128T190000', '20270128T203000')"
+                            class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-ivory-light hover:bg-ink-tint text-ink border border-ink/25 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+                        >
+                            <i data-lucide="calendar-plus" class="w-4 h-4 text-ink"></i>
+                            Salvar na Agenda
+                        </button>
+                    </div>
+                </article>
+
+                <!-- EVENTO 2: COLAÇÃO DE GRAU -->
+                <article class="bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-card border border-ink/15 hover:border-ink/40 transition-all duration-300 relative overflow-hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-ivory-paper">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-ink text-white flex items-center justify-center shrink-0 shadow-sm">
+                                <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-ink-muted">2º Momento</span>
+                                <h3 class="font-serif text-2xl font-bold text-ink leading-none mt-0.5">
+                                    Colação de Grau
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="inline-flex items-center gap-2 bg-ink-tint text-ink border border-ink/15 px-3.5 py-1.5 rounded-full text-xs font-bold self-start sm:self-center">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                            29/01/2027 &bull; 20:00h
+                        </div>
+                    </div>
+
+                    <div class="mt-5 space-y-2.5 text-sm text-ink-soft">
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-ink shrink-0 mt-1"></i>
+                            <div>
+                                <p class="font-bold text-ink">UNIVASF - Campus Juazeiro</p>
+                                <p class="text-ink-muted">Av. Antônio Carlos Magalhães, 510, Santo Antônio (Country Club), Juazeiro - BA</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="clock" class="w-4 h-4 text-ink shrink-0"></i>
+                            <span>Sexta-feira, às <strong class="text-ink">20:00 horas</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-ivory-paper flex flex-wrap gap-3">
+                        <a 
+                            href="https://www.google.com/maps/search/?api=1&query=Univasf,+Av.+Ant%C3%B4nio+Carlos+Magalh%C3%A3es,+510,+Juazeiro+-+BA" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="flex-1 min-w-[150px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-ink hover:bg-ink-soft text-white text-xs sm:text-sm font-semibold transition-all shadow-sm"
+                        >
+                            <i data-lucide="navigation" class="w-4 h-4 text-white"></i>
+                            Ver no Mapa
+                        </a>
+                        <button 
+                            type="button"
+                            onclick="downloadICS('Colação de Grau - Júlia Coelho (Odontologia)', 'UNIVASF - Av. Antônio Carlos Magalhães, 510, Santo Antônio (Country Club), Juazeiro - BA', '20270129T200000', '20270129T220000')"
+                            class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-ivory-light hover:bg-ink-tint text-ink border border-ink/25 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+                        >
+                            <i data-lucide="calendar-plus" class="w-4 h-4 text-ink"></i>
+                            Salvar na Agenda
+                        </button>
+                    </div>
+                </article>
+
+                <!-- EVENTO 3: RECEPÇÃO / COMEMORAÇÃO -->
+                <article class="bg-white rounded-3xl p-6 sm:p-8 shadow-editorial border-2 border-ink relative overflow-hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-ivory-paper">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-ink text-white flex items-center justify-center shrink-0 shadow-sm">
+                                <i data-lucide="wine" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-ink-muted">3º Momento &bull; Celebração</span>
+                                <h3 class="font-serif text-2xl font-bold text-ink leading-none mt-0.5">
+                                    Recepção aos Convidados
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="inline-flex items-center gap-1.5 bg-ink text-white px-3.5 py-1.5 rounded-full text-xs font-bold self-start sm:self-center shadow-sm">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-white"></i>
+                            Após a Colação de Grau
+                        </div>
+                    </div>
+
+                    <div class="mt-5 space-y-3 text-sm text-ink-soft">
+                        <p class="italic text-ink bg-ivory-light p-3.5 rounded-2xl border border-ink/15">
+                            "Após a colação de grau, estarei recebendo meus convidados para comemorarmos juntos este momento especial."
+                        </p>
+
+                        <div class="flex items-start gap-2.5 pt-1">
+                            <i data-lucide="utensils" class="w-4 h-4 text-ink shrink-0 mt-1"></i>
+                            <div>
+                                <p class="font-bold text-ink text-base">Restaurante Caravanas Raiz</p>
+                                <p class="text-ink-muted">Av. da Integração, 505, Vila Eduardo, Petrolina - PE</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-ivory-paper flex flex-wrap gap-3">
+                        <a 
+                            href="https://www.google.com/maps/search/?api=1&query=Restaurante+Caravanas+Raiz,+Av.+da+Integra%C3%A7%C3%A3o,+505,+Vila+Eduardo,+Petrolina+-+PE" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="flex-1 min-w-[150px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-ink hover:bg-ink-soft text-white text-xs sm:text-sm font-semibold transition-all shadow-sm"
+                        >
+                            <i data-lucide="navigation" class="w-4 h-4 text-white"></i>
+                            Ver no Mapa
+                        </a>
+                        <button 
+                            type="button"
+                            onclick="downloadICS('Recepção de Formatura - Júlia Coelho (Odontologia)', 'Restaurante Caravanas Raiz - Av. da Integração, 505, Vila Eduardo, Petrolina - PE', '20270129T223000', '20270130T020000')"
+                            class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-ivory-light hover:bg-ink-tint text-ink border border-ink/25 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+                        >
+                            <i data-lucide="calendar-plus" class="w-4 h-4 text-ink"></i>
+                            Salvar na Agenda
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. RSVP / CONFIRMAÇÃO DE PRESENÇA VIA WHATSAPP -->
+        <section id="confirmar" class="mt-14 sm:mt-18 reveal">
+            <div class="bg-ink text-white rounded-3xl p-7 sm:p-10 shadow-editorial relative overflow-hidden">
+                <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full border border-white/10 pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-20 w-56 h-56 rounded-full border border-white/10 pointer-events-none"></div>
+
+                <div class="relative z-10 text-center max-w-lg mx-auto">
+                    <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/25 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="message-circle-heart" class="w-6 h-6 text-white"></i>
+                    </div>
+
+                    <span class="text-xs font-semibold uppercase tracking-[0.22em] text-silver-light">
+                        Sua presença é indispensável
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1 mb-3">
+                        Confirmação de Presença
+                    </h2>
+                    <p class="text-sm text-white/80 leading-relaxed mb-6">
+                        Clique no botão abaixo para abrir a conversa diretamente no WhatsApp da Júlia e confirmar a sua presença. Se desejar, digite seu nome antes de enviar:
+                    </p>
+
+                    <div class="mb-4 text-left">
+                        <label for="guest-name" class="block text-xs font-medium text-silver-light mb-1.5 ml-1">
+                            Seu nome (opcional)
+                        </label>
+                        <input 
+                            type="text" 
+                            id="guest-name" 
+                            placeholder="Ex: Maria Silva e família"
+                            class="w-full px-4 py-3.5 rounded-2xl bg-white/10 border border-white/25 text-white placeholder-white/45 text-sm focus:outline-none focus:border-white focus:bg-white/15 transition-all"
+                        />
+                    </div>
+
+                    <button 
+                        type="button"
+                        onclick="confirmarWhatsApp()"
+                        class="btn-shimmer w-full py-4 px-6 rounded-2xl bg-white hover:bg-ivory-light text-ink font-bold text-sm sm:text-base shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 cursor-pointer"
+                    >
+                        <svg class="w-5 h-5 fill-current text-[#1F8E47]" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                        </svg>
+                        Confirmar Presença pelo WhatsApp
+                    </button>
+
+                    <div class="mt-6 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-center gap-3 text-xs text-white/80">
+                        <span>Contato direto da Júlia:</span>
+                        <button 
+                            type="button"
+                            onclick="copyPhone()"
+                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold transition-all cursor-pointer"
+                            title="Clique para copiar o número"
+                        >
+                            <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                            <span>(74) 98855-0256</span>
+                            <i data-lucide="copy" class="w-3.5 h-3.5 opacity-80"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. FOOTER -->
+        <footer class="mt-14 text-center reveal">
+            <div class="w-16 mx-auto mb-2 opacity-90">
+                <svg viewBox="0 0 200 265" class="w-full h-auto overflow-visible">
+                    <use href="#coquette-satin-bow"/>
+                </svg>
+            </div>
+            <p class="font-script text-3xl text-ink">
+                Dra. Júlia Coelho
+            </p>
+            <p class="font-serif text-base sm:text-lg font-bold text-ink tracking-[0.22em] uppercase mt-1">
+                ODONTOLOGIA UNINASSAU
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- Interactive Scripts -->
+    <script>
+        lucide.createIcons();
+
+        function openEnvelope() {
+            const overlay = document.getElementById('envelope-overlay');
+            if (overlay && !overlay.classList.contains('is-open')) {
+                overlay.classList.add('is-open');
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+
+        function closeEnvelope() {
+            const overlay = document.getElementById('envelope-overlay');
+            if (overlay) {
+                overlay.classList.remove('is-open');
+                document.body.classList.add('overflow-hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        const targetDate = new Date('2027-01-28T19:00:00-03:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minutesEl = document.getElementById('cd-minutes');
+            const secondsEl = document.getElementById('cd-seconds');
+            const statusEl = document.getElementById('countdown-status');
+
+            if (distance <= 0) {
+                daysEl.textContent = '00';
+                hoursEl.textContent = '00';
+                minutesEl.textContent = '00';
+                secondsEl.textContent = '00';
+                statusEl.textContent = 'Chegou o grande dia! Vamos celebrar!';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            daysEl.textContent = String(days).padStart(2, '0');
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minutesEl.textContent = String(minutes).padStart(2, '0');
+            secondsEl.textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        function confirmarWhatsApp() {
+            const phone = '5574988550256';
+            const guestInput = document.getElementById('guest-name');
+            const guestName = guestInput ? guestInput.value.trim() : '';
+
+            let message = '';
+            if (guestName) {
+                message = `Olá Júlia! Aqui é *${guestName}*. Passando para confirmar minha presença na sua formatura de Odontologia! 🎓✨`;
+            } else {
+                message = `Olá Júlia! Passando para confirmar minha presença na sua formatura de Odontologia! 🎓✨`;
+            }
+
+            const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function copyPhone() {
+            const phoneText = '(74) 98855-0256';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = phoneText;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast('Número (74) 98855-0256 copiado!');
+            } catch (err) {
+                showToast('Contato: (74) 98855-0256');
+            }
+            
+            document.body.removeChild(tempInput);
+        }
+
+        function downloadICS(title, location, startStr, endStr) {
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Formatura Julia Coelho de Brito//Odontologia UNINASSAU//PT',
+                'BEGIN:VEVENT',
+                `DTSTART:${startStr}`,
+                `DTEND:${endStr}`,
+                `SUMMARY:${title}`,
+                `LOCATION:${location}`,
+                'DESCRIPTION:Formatura de Odontologia - Júlia Coelho de Brito (UNINASSAU)',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast('Evento adicionado ao arquivo de agenda!');
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3000);
+        }
+
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
